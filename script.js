@@ -602,6 +602,7 @@
 
         return [
             document?.querySelector('.exam-question.active .question-text')?.innerText ?? "",
+            document?.querySelector('div.quiz__card.quiz__card--active div.question-title p')?.innerText ?? "",
             ...entries1, 
             ...entries2, 
             ...entries3, 
