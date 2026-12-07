@@ -844,12 +844,13 @@
             }
 
             //let queryUrl = url + '?' + queries.map(q => 'questions=' + encodeURIComponent(q)).join('&');
+            let queryUrl = url + '/get';
 
             addLogInfo('Fetching question', line());
             //const response = await gmRequest("GET", url);
             const response = await gmRequest(
                 "POST",
-                url,
+                queryUrl,
                 queries,
                 {
                     "Content-Type": "application/json"
