@@ -843,10 +843,18 @@
                 //queries.unshift(data.question);
             }
 
-            let queryUrl = url + '?' + queries.map(q => 'questions=' + encodeURIComponent(q)).join('&');
+            //let queryUrl = url + '?' + queries.map(q => 'questions=' + encodeURIComponent(q)).join('&');
 
             addLogInfo('Fetching question', line());
-            const response = await gmRequest("GET", queryUrl);
+            //const response = await gmRequest("GET", url);
+            const response = await gmRequest(
+                "POST",
+                url,
+                queries,
+                {
+                    "Content-Type": "application/json"
+                }
+            );
 
             if (response.ok) {
                 const parsedObject = JSON.parse(await response.responseText); // Parsing the JSON string
