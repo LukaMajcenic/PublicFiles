@@ -602,7 +602,7 @@
 
         return [
             document?.querySelector('.exam-question.active .question-text')?.innerText ?? "",
-            document.querySelector('iframe[name="scormdriver_content"]')?.contentDocument?.querySelector('div.quiz__card.quiz__card--active div.question-title p')?.innerText ?? "",
+            document.querySelector('iframe[name="scormdriver_content"]')?.contentDocument?.querySelector('div.quiz-card.quiz-card--active div.quiz-card__title p')?.innerText ?? "",
             ...entries1, 
             ...entries2, 
             ...entries3, 
