@@ -583,11 +583,11 @@
         logDiv.scrollTop = logDiv.scrollHeight;
     }
 
-    function extractText(ignoreIFrame = false) {
+    function extractText(useIFrame = true) {
         let iframe = document.querySelector('iframe');
         let entries1 = [];
         let entries2 = [];
-        if (iframe || ignoreIFrame) {
+        if (iframe && useIFrame) {
             entries1 = [...new Set(Array.from(iframe.contentDocument.querySelectorAll('*')).map(x => x.getAttribute('aria-label')).filter(x => x))];
             entries2 = [...new Set(Array.from(iframe.contentDocument.querySelectorAll('*')).map(x => x.innerText).filter(x => x))];
         }
@@ -595,7 +595,7 @@
         let iframeDiv = document.querySelector("#frame");
         let entries3 = [];
         let entries4 = [];
-        if (iframeDiv || ignoreIFrame) {
+        if (iframeDiv && useIFrame) {
             entries3 = [...new Set(Array.from(iframeDiv.querySelectorAll('*')).map(x => x.getAttribute('aria-label')).filter(x => x))];
             entries4 = [...new Set(Array.from(iframeDiv.querySelectorAll('*')).map(x => x.innerText).filter(x => x))];
         }
@@ -834,8 +834,8 @@
             }
 
             let data = JSON.parse(dataInput.value);
-            let ignoreIFrame = window.location.href.startsWith("https://lms.clicksafety.com/pluginfile.php");
-            let queries = extractText(ignoreIFrame);
+            let useIFrame = !window.location.href.startsWith("https://lms.clicksafety.com/pluginfile.php");
+            let queries = extractText(useIFrame);
             queries = queries
                         .filter(q => !q.includes('\n') && q.includes(" "))
                         .sort((a, b) => b.length - a.length);
