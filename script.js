@@ -583,11 +583,11 @@
         logDiv.scrollTop = logDiv.scrollHeight;
     }
 
-    function extractText() {
+    function extractText(ignoreIFrame = false) {
         let iframe = document.querySelector('iframe');
         let entries1 = [];
         let entries2 = [];
-        if (iframe) {
+        if (iframe || ignoreIFrame) {
             entries1 = [...new Set(Array.from(iframe.contentDocument.querySelectorAll('*')).map(x => x.getAttribute('aria-label')).filter(x => x))];
             entries2 = [...new Set(Array.from(iframe.contentDocument.querySelectorAll('*')).map(x => x.innerText).filter(x => x))];
         }
@@ -595,14 +595,14 @@
         let iframeDiv = document.querySelector("#frame");
         let entries3 = [];
         let entries4 = [];
-        if (iframeDiv) {
+        if (iframeDiv || ignoreIFrame) {
             entries3 = [...new Set(Array.from(iframeDiv.querySelectorAll('*')).map(x => x.getAttribute('aria-label')).filter(x => x))];
             entries4 = [...new Set(Array.from(iframeDiv.querySelectorAll('*')).map(x => x.innerText).filter(x => x))];
         }
 
         return [
             document?.querySelector('.exam-question.active .question-text')?.innerText ?? "",
-            document?.querySelector('div.quiz__card.quiz__card--active div.question-title p')?.innerText ?? "",
+            document.querySelector('iframe[name="scormdriver_content"]')?.contentDocument?.querySelector('div.quiz__card.quiz__card--active div.question-title p')?.innerText ?? "",
             ...entries1, 
             ...entries2, 
             ...entries3, 
@@ -834,7 +834,8 @@
             }
 
             let data = JSON.parse(dataInput.value);
-            let queries = extractText();
+            let ignoreIFrame = window.location.href.startsWith("https://lms.clicksafety.com/pluginfile.php");
+            let queries = extractText(ignoreIFrame);
             queries = queries
                         .filter(q => !q.includes('\n') && q.includes(" "))
                         .sort((a, b) => b.length - a.length);
