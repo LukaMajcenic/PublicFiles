@@ -886,6 +886,8 @@
                                 p.textContent?.replace(/\s/g, "").toLowerCase()
                                     .includes(ans.replace(/\s/g, "").toLowerCase())
                             ))
+                        ||
+                        (e.classList.contains('quiz-multiple-choice-option__text') && e.textContent?.replace(/\s/g, "")?.toLowerCase()?.includes(ans.replace(/\s/g, "").toLowerCase()))
                     );          
 
                     answerElements.forEach(e => {
