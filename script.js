@@ -865,7 +865,8 @@
 
                 let allElements = [
                     ...document.querySelectorAll('*'), // document elements
-                    ...(document.querySelector('iframe')?.contentDocument.querySelectorAll('*') ?? []) // iframe elements
+                    ...(document.querySelector('iframe')?.contentDocument.querySelectorAll('*') ?? []), // iframe elements
+                    ...(document.querySelector('iframe[name="scormdriver_content"]')?.contentDocument.querySelectorAll('*') ?? []) // #frame elements
                 ];
 
                 document.querySelectorAll('.highlight').forEach(e => {
@@ -887,7 +888,7 @@
                                     .includes(ans.replace(/\s/g, "").toLowerCase())
                             ))
                         ||
-                        (e.classList.contains('quiz-multiple-choice-option__text') && e.textContent?.replace(/\s/g, "")?.toLowerCase()?.includes(ans.replace(/\s/g, "").toLowerCase()))
+                        (e.classList.contains('quiz-multiple-choice-option__label') && e.textContent?.replace(/\s/g, "")?.toLowerCase()?.includes(ans.replace(/\s/g, "").toLowerCase()))
                     );          
 
                     answerElements.forEach(e => {
