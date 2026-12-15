@@ -412,11 +412,18 @@
 
     setTimeout(() => {
 
+        let clickedTabButtonIds = [];
+
         setInterval(() => {
             if (document.getElementById('auto-mode-checkbox')?.checked) {
                 
                 document.getElementById('btn-auto-mode').classList.remove('pulse');
                 addLogInfo("Automatic loop", line());
+
+                //todo
+                /*
+                    document.querySelector('iframe[name="scormdriver_content"]').contentDocument.querySelector('#page-wrap').scrollTop = document.querySelector('iframe[name="scormdriver_content"]')?.contentDocument?.querySelector('#page-wrap').scrollHeight
+                */
 
                 let nextPageBtn = document?.querySelector('.next-page-button');
                 let checkButton = document?.querySelector('.id-check-button');
@@ -426,6 +433,7 @@
                 let flashcards = document.querySelector('iframe[name="scormdriver_content"]')?.contentDocument?.querySelectorAll('li.flashcard:not(.flashcard--flipped)');
                 let accordionButtons = document.querySelector('iframe[name="scormdriver_content"]')?.contentDocument?.querySelectorAll('button.blocks-accordion__header[aria-expanded="false"]');
                 let quizOptions = document.querySelector('iframe[name="scormdriver_content"]')?.contentDocument?.querySelectorAll('input.quiz-multiple-choice-option__input, input.quiz-multiple-response-option__input');
+                let tabButtons = document.querySelector('iframe[name="scormdriver_content"]')?.contentDocument?.querySelectorAll('button.blocks-tabs__header-item');
 
                 if(nextPageBtn && !nextPageBtn.disabled) {
                     addLogInfo('Clause 1: Found next page button and not disabled', line());
@@ -500,6 +508,23 @@
                         submitButton[submitButton.length - 1].click();
                         addLogSuccess("Clause 8: quiz submit button clicked", line());
                         document.getElementById('btn-auto-mode').classList.add('pulse');
+                    }
+                }
+                else {
+                    if(tabButtons && tabButtons.length > 0) {
+                        // No way to know if they were already clicked
+                        addLogSuccess("Clause 9.1: found tab buttons", line());
+                        tabButtons.forEach(e => {
+                            if(clickedTabButtonIds.includes(e.id)) {
+                                addLogInfo("Clause 9.1: tab button already clicked", line());
+                            }
+                            else {
+                                e.click();
+                                clickedTabButtonIds.push(e.id);
+                                addLogSuccess("Clause 9.1: tab button clicked", line());
+                                document.getElementById('btn-auto-mode').classList.add('pulse');
+                            }
+                        });
                     }
                 }
     
