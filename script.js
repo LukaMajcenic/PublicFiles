@@ -496,32 +496,32 @@
                         document.getElementById('btn-auto-mode').classList.add('pulse');
                     });
                 }
-                else if (quizOptions && quizOptions.length > 0) {
-                    addLogInfo('Clause 8: Found quiz options', line());
-                    quizOptions.forEach(e => {
-                        e.click();
-                        addLogSuccess("Clause 8: quiz option clicked", line());
-                        document.getElementById('btn-auto-mode').classList.add('pulse');
-                    });
-                    let submitButton = document.querySelector('iframe[name="scormdriver_content"]')?.contentDocument?.querySelectorAll('button.quiz-card__button');
-                    if(submitButton && submitButton.length > 0 && submitButton[submitButton.length - 1].getAttribute('aria-hidden') !== 'true') {
-                        submitButton[submitButton.length - 1].click();
-                        addLogSuccess("Clause 8: quiz submit button clicked", line());
-                        document.getElementById('btn-auto-mode').classList.add('pulse');
-                    }
-                }
                 else {
+                    if (quizOptions && quizOptions.length > 0) {
+                        addLogInfo('Clause 8.1: Found quiz options', line());
+                        quizOptions.forEach(e => {
+                            e.click();
+                            addLogSuccess("Clause 8.1: quiz option clicked", line());
+                            document.getElementById('btn-auto-mode').classList.add('pulse');
+                        });
+                        let submitButton = document.querySelector('iframe[name="scormdriver_content"]')?.contentDocument?.querySelectorAll('button.quiz-card__button');
+                        if(submitButton && submitButton.length > 0 && submitButton[submitButton.length - 1].getAttribute('aria-hidden') !== 'true') {
+                            submitButton[submitButton.length - 1].click();
+                            addLogSuccess("Clause 8.1: quiz submit button clicked", line());
+                            document.getElementById('btn-auto-mode').classList.add('pulse');
+                        }
+                    }
+
                     if(tabButtons && tabButtons.length > 0) {
-                        // No way to know if they were already clicked
-                        addLogSuccess("Clause 9.1: found tab buttons", line());
+                        addLogSuccess("Clause 8.2: found tab buttons", line());
                         tabButtons.forEach(e => {
                             if(clickedTabButtonIds.includes(e.id)) {
-                                addLogInfo("Clause 9.1: tab button already clicked", line());
+                                addLogInfo("Clause 8.2: tab button already clicked", line());
                             }
                             else {
                                 e.click();
                                 clickedTabButtonIds.push(e.id);
-                                addLogSuccess("Clause 9.1: tab button clicked", line());
+                                addLogSuccess("Clause 8.2: tab button clicked", line());
                                 document.getElementById('btn-auto-mode').classList.add('pulse');
                             }
                         });
