@@ -534,7 +534,7 @@
                     if (pageWrap) { 
                         addLogSuccess("Clause 9.3: Found page wrap", line());
                         pageWrap.scrollTop = 0;
-                        pageWrap.scrollTop = pageWrap.scrollHeight;
+                        //pageWrap.scrollTop = pageWrap.scrollHeight;
                         addLogSuccess("Clause 9.3: Scrolled page wrap (to top then bottom)", line());
                         document.getElementById('btn-auto-mode').classList.add('pulse');
                     }
