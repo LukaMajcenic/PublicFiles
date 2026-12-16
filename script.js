@@ -417,13 +417,7 @@
         setInterval(() => {
             if (document.getElementById('auto-mode-checkbox')?.checked) {
                 
-                document.getElementById('btn-auto-mode').classList.remove('pulse');
-                addLogInfo("Automatic loop", line());
-
-                //todo
-                /*
-                    document.querySelector('iframe[name="scormdriver_content"]').contentDocument.querySelector('#page-wrap').scrollTop = document.querySelector('iframe[name="scormdriver_content"]')?.contentDocument?.querySelector('#page-wrap').scrollHeight
-                */
+                addLogInfo("Autoloop START", line());
 
                 let nextPageBtn = document?.querySelector('.next-page-button');
                 let checkButton = document?.querySelector('.id-check-button');
@@ -432,8 +426,6 @@
                 let lessonNavLink = document.querySelector('iframe[name="scormdriver_content"]')?.contentDocument?.querySelector('.lesson-nav-link__link.lesson-nav-link__link--theme-default[data-direction="next"]');
                 let flashcards = document.querySelector('iframe[name="scormdriver_content"]')?.contentDocument?.querySelectorAll('li.flashcard:not(.flashcard--flipped)');
                 let accordionButtons = document.querySelector('iframe[name="scormdriver_content"]')?.contentDocument?.querySelectorAll('button.blocks-accordion__header[aria-expanded="false"]');
-                let quizOptions = document.querySelector('iframe[name="scormdriver_content"]')?.contentDocument?.querySelectorAll('input.quiz-multiple-choice-option__input, input.quiz-multiple-response-option__input');
-                let tabButtons = document.querySelector('iframe[name="scormdriver_content"]')?.contentDocument?.querySelectorAll('button.blocks-tabs__header-item');
 
                 if(nextPageBtn && !nextPageBtn.disabled) {
                     addLogInfo('Clause 1: Found next page button and not disabled', line());
@@ -497,6 +489,7 @@
                     });
                 }
                 else {
+                    let quizOptions = document.querySelector('iframe[name="scormdriver_content"]')?.contentDocument?.querySelectorAll('input.quiz-multiple-choice-option__input, input.quiz-multiple-response-option__input');
                     if (quizOptions && quizOptions.length > 0) {
                         addLogInfo('Clause 8.1: Found quiz options', line());
                         quizOptions.forEach(e => {
@@ -511,9 +504,10 @@
                             document.getElementById('btn-auto-mode').classList.add('pulse');
                         }
                     }
-
+                    
+                    let tabButtons = document.querySelector('iframe[name="scormdriver_content"]')?.contentDocument?.querySelectorAll('button.blocks-tabs__header-item');
                     if(tabButtons && tabButtons.length > 0) {
-                        addLogSuccess("Clause 8.2: found tab buttons", line());
+                        addLogSuccess("Clause 8.2: Found tab buttons", line());
                         tabButtons.forEach(e => {
                             if(clickedTabButtonIds.includes(e.id)) {
                                 addLogInfo("Clause 8.2: tab button already clicked", line());
@@ -526,29 +520,18 @@
                             }
                         });
                     }
-                }
-    
-                // let continueButton1 = document.querySelector('[aria-label="Continue   Trigger this button to go to the next slide"]');
-                // if(continueButton1) {
-                //     try {
-                //         continueButton1.click();
-                //         addLogSuccess('Clicked Continue automatically', line());
-                //     }
-                //     catch(e) {
-                //         addLogError(e, line());
-                //     }
-                // }
 
-                // let continueButton2 = document.querySelector('[data-acc-text="NEXT"]');
-                // if(continueButton2) {
-                //     try {
-                //         continueButton2.click();
-                //         addLogSuccess('Clicked Continue automatically', line());
-                //     }
-                //     catch(e) {
-                //         addLogError(e, line());
-                //     }
-                // }
+                    let pageWrap = document.querySelector('iframe[name="scormdriver_content"]')?.contentDocument?.querySelector('#page-wrap');
+                    if (pageWrap) { 
+                        addLogSuccess("Clause 8.3: Found page wrap", line());
+                        pageWrap.scrollTop = 0;
+                        pageWrap.scrollTop = pageWrap.scrollHeight;
+                        addLogSuccess("Clause 8.3: Scrolled page wrap (to top then bottom)", line());
+                        document.getElementById('btn-auto-mode').classList.add('pulse');
+                    }
+                }
+
+                addLogInfo("Autoloop END", line());
             }
     
         }, 3000);
